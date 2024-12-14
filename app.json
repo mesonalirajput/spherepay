@@ -36,6 +36,15 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "294064e6-aa27-4ca8-a278-277baccf769d"
+      }
+    },
+    "owner": "codelabsh"
   }
 }

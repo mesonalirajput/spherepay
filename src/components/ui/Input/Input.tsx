@@ -4,6 +4,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Box } from "../Box";
 import { InputField } from "./InputField";
 import { InputIcon } from "./InputIcon";
+import { InputButton } from "./InputButton";
 
 interface InputProps {
   label?: string;
@@ -65,5 +66,6 @@ const Input = ({
 
 Input.Field = InputField;
 Input.Icon = InputIcon;
+Input.Button = InputButton;
 
 export { Input };

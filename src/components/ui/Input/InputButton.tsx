@@ -1,6 +1,7 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useInputContext } from "./InputContext";
+import { Button } from "../Button";
+import { Box } from "../Box";
 
 interface InputButtonProps {
   label: string;
@@ -11,44 +12,39 @@ export const InputButton = ({ label, onPress }: InputButtonProps) => {
   const { theme } = useTheme();
   const { error, disabled } = useInputContext();
 
-  const getTextColor = () => {
-    if (disabled) return theme.colors.neutral[300];
-    if (error) return theme.colors.destructive[500];
-    return theme.colors.primary[500];
+  const getButtonColor = () => {
+    if (error) return "destructive";
+    return "primary";
   };
-
-  const getBorderColor = () => {
-    if (disabled) return theme.colors.neutral[200];
-    if (error) return theme.colors.destructive[500];
-    return theme.colors.neutral[200];
-  };
-
-  const styles = StyleSheet.create({
-    container: {
-      height: 44,
-      paddingHorizontal: theme.spacing.md,
-      justifyContent: "center",
-      alignItems: "center",
-      borderLeftWidth: 1,
-      borderLeftColor: getBorderColor(),
-      margin: theme.spacing.xs,
-      borderRadius: theme.borderRadius.xs,
-    },
-    text: {
-      color: getTextColor(),
-      fontSize: theme.typography.sizes.sm,
-      fontWeight: theme.typography.weights.medium,
-      includeFontPadding: false,
-    },
-  });
 
   return (
-    <TouchableOpacity
-      style={styles.container}
-      onPress={onPress}
-      disabled={disabled}
-    >
-      <Text style={styles.text}>{label}</Text>
-    </TouchableOpacity>
+    <Box align="center">
+      <Box
+        style={{
+          borderLeftWidth: 1,
+          borderLeftColor: disabled
+            ? theme.colors.neutral[200]
+            : error
+            ? theme.colors.destructive[500]
+            : theme.colors.neutral[200],
+          marginHorizontal: theme.spacing.xs,
+        }}
+      >
+        <Button
+          variant="ghost"
+          size="sm"
+          color={getButtonColor()}
+          disabled={disabled}
+          onPress={onPress}
+          style={{
+            height: 44,
+            margin: 0,
+            borderRadius: theme.borderRadius.xs,
+          }}
+        >
+          <Button.Text>{label}</Button.Text>
+        </Button>
+      </Box>
+    </Box>
   );
 };

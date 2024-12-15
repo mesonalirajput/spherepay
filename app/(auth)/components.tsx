@@ -162,21 +162,10 @@ export default function ComponentsPreview() {
             <Text style={styles.componentTitle}>Input with Button</Text>
             <Input>
               <Input.Field placeholder="Enter verification code" />
-              <Box
-                style={{
-                  borderLeftWidth: 1,
-                  borderLeftColor: theme.colors.neutral[200],
-                  paddingHorizontal: theme.spacing.xs,
-                }}
-              >
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onPress={() => console.log("send code")}
-                >
-                  <Button.Text>Send Code</Button.Text>
-                </Button>
-              </Box>
+              <Input.Button
+                label="Send Code"
+                onPress={() => console.log("send code")}
+              />
             </Input>
           </Box>
 

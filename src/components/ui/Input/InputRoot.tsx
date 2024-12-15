@@ -26,7 +26,7 @@ const InputContainer = ({
       backgroundColor: "transparent",
       borderWidth: 2,
       borderColor: theme.colors.neutral[300],
-      borderRadius: theme.borderRadius.sm,
+      borderRadius: theme.borderRadius.xs,
       minHeight: 52,
     },
     error: {

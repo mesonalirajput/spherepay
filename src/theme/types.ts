@@ -76,6 +76,7 @@ export interface ThemeSpacing {
   md: number;
   lg: number;
   xl: number;
+  xxl: number;
 }
 
 export interface ThemeTypography {

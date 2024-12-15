@@ -1,9 +1,14 @@
-import { Text } from "react-native";
+import { Text, TextStyle } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useButtonContext } from "./ButtonContext";
 import { getContrastColor } from "@/utils/color";
 
-export const ButtonText = ({ children }: { children: React.ReactNode }) => {
+interface ButtonTextProps {
+  children: React.ReactNode;
+  style?: TextStyle;
+}
+
+export const ButtonText = ({ children, style }: ButtonTextProps) => {
   const { theme, mode } = useTheme();
   const { variant, color = "primary", disabled } = useButtonContext();
 
@@ -41,12 +46,15 @@ export const ButtonText = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <Text
-      style={{
-        fontSize: 16,
-        fontWeight: "600",
-        color: getTextColor(),
-        marginLeft: 8,
-      }}
+      style={[
+        {
+          fontSize: 16,
+          fontWeight: "600",
+          color: getTextColor(),
+          marginLeft: 8,
+        },
+        style,
+      ]}
     >
       {children}
     </Text>

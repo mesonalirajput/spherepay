@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, ViewStyle, TextStyle } from "react-native";
 import { InputRoot } from "./InputRoot";
 import { InputField } from "./InputField";
 import { InputIcon } from "./InputIcon";
@@ -9,9 +9,20 @@ interface InputProps {
   errorMessage?: string;
   disabled?: boolean;
   children: React.ReactNode;
+  style?: ViewStyle;
+  labelStyle?: TextStyle;
+  errorStyle?: TextStyle;
 }
 
-const Input = ({ label, errorMessage, disabled, children }: InputProps) => {
+const Input = ({
+  label,
+  errorMessage,
+  disabled,
+  children,
+  style,
+  labelStyle,
+  errorStyle,
+}: InputProps) => {
   const { theme } = useTheme();
 
   const getLabelColor = () => {
@@ -38,12 +49,14 @@ const Input = ({ label, errorMessage, disabled, children }: InputProps) => {
   });
 
   return (
-    <View style={styles.wrapper}>
-      {label && <Text style={styles.label}>{label}</Text>}
+    <View style={[styles.wrapper, style]}>
+      {label && <Text style={[styles.label, labelStyle]}>{label}</Text>}
       <InputRoot error={!!errorMessage} disabled={disabled}>
         {children}
       </InputRoot>
-      {errorMessage && <Text style={styles.errorText}>{errorMessage}</Text>}
+      {errorMessage && (
+        <Text style={[styles.errorText, errorStyle]}>{errorMessage}</Text>
+      )}
     </View>
   );
 };

@@ -1,13 +1,24 @@
-import { StyleSheet, TextInput, TextInputProps } from "react-native";
+import {
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  View,
+  ViewStyle,
+} from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useInputContext } from "./InputContext";
 
+interface InputFieldProps extends TextInputProps {
+  containerStyle?: ViewStyle;
+}
+
 export const InputField = ({
   style,
+  containerStyle,
   onFocus,
   onBlur,
   ...props
-}: TextInputProps) => {
+}: InputFieldProps) => {
   const { theme } = useTheme();
   const { error, disabled, setFocused } = useInputContext();
 
@@ -23,6 +34,9 @@ export const InputField = ({
   };
 
   const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+    },
     input: {
       flex: 1,
       paddingHorizontal: theme.spacing.md,
@@ -48,13 +62,15 @@ export const InputField = ({
   };
 
   return (
-    <TextInput
-      style={[styles.input, style]}
-      placeholderTextColor={getPlaceholderColor()}
-      editable={!disabled}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
-      {...props}
-    />
+    <View style={[styles.container, containerStyle]}>
+      <TextInput
+        style={[styles.input, style]}
+        placeholderTextColor={getPlaceholderColor()}
+        editable={!disabled}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        {...props}
+      />
+    </View>
   );
 };

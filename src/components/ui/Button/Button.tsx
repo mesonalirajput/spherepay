@@ -1,7 +1,6 @@
-import { StyleSheet } from "react-native";
+import { ViewStyle } from "react-native";
 import { ButtonRoot } from "./ButtonRoot";
 import { ButtonText } from "./ButtonText";
-import { useTheme } from "@/theme/ThemeProvider";
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -11,6 +10,7 @@ interface ButtonProps {
   disabled?: boolean;
   feedback?: "opacity" | "scale" | "none";
   onPress?: () => void;
+  style?: ViewStyle;
 }
 
 const Button = ({
@@ -21,6 +21,7 @@ const Button = ({
   disabled,
   feedback = "opacity",
   onPress,
+  style,
 }: ButtonProps) => {
   return (
     <ButtonRoot
@@ -30,6 +31,7 @@ const Button = ({
       disabled={disabled}
       feedback={feedback}
       onPress={onPress}
+      style={style}
     >
       {children}
     </ButtonRoot>

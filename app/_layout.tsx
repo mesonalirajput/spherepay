@@ -30,7 +30,7 @@ function RootLayoutNav() {
       if (!session) {
         router.replace("/login");
       } else if (session && !inAuthGroup) {
-        router.replace("/home");
+        router.replace("/home/payments");
       }
     }
   }, [session, segments, isLoading]);

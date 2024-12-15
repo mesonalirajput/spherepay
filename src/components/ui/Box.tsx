@@ -12,7 +12,7 @@ interface BoxProps {
   direction?: "row" | "column";
   align?: "start" | "center" | "end" | "stretch";
   justify?: "start" | "center" | "end" | "between" | "around" | "evenly";
-  transparent?: boolean;
+  filled?: boolean;
   backgroundColor?: string;
 }
 
@@ -23,7 +23,7 @@ export const Box = ({
   gap,
   padding,
   margin,
-  transparent,
+  filled,
   backgroundColor,
   direction = "row",
   align = "stretch",
@@ -72,9 +72,9 @@ export const Box = ({
       margin: margin ? theme.spacing[margin] : undefined,
       backgroundColor: backgroundColor
         ? backgroundColor
-        : transparent
-        ? "transparent"
-        : theme.colors.background,
+        : filled
+        ? theme.colors.background
+        : "transparent",
     },
   });
 

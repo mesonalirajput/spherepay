@@ -13,6 +13,7 @@ export const bankAccountApi = {
     });
 
     if (!response.ok) {
+      console.error("Failed to fetch bank accounts:", await response.text());
       throw new Error("Failed to fetch bank accounts");
     }
 

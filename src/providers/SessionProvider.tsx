@@ -1,5 +1,12 @@
-import { useContext, createContext, type PropsWithChildren } from "react";
-import { useStorageState } from "@/hooks/useStorageState";
+import {
+  useContext,
+  createContext,
+  type PropsWithChildren,
+  useState,
+  useEffect,
+} from "react";
+import { useAtom } from "jotai";
+import { authTokenAtom } from "@/stores/auth";
 
 interface SessionContext {
   signIn: (token: string) => void;
@@ -15,6 +22,33 @@ const AuthContext = createContext<SessionContext>({
   isLoading: false,
 });
 
+export function SessionProvider({ children }: PropsWithChildren) {
+  const [token, setToken] = useAtom(authTokenAtom);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Initial load
+    setIsLoading(false);
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        signIn: (newToken: string) => {
+          setToken(newToken);
+        },
+        signOut: () => {
+          setToken(null);
+        },
+        session: token,
+        isLoading,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
 export function useSession() {
   const value = useContext(AuthContext);
   if (process.env.NODE_ENV !== "production") {
@@ -23,25 +57,4 @@ export function useSession() {
     }
   }
   return value;
-}
-
-export function SessionProvider({ children }: PropsWithChildren) {
-  const [[isLoading, session], setSession] = useStorageState("user-token");
-
-  return (
-    <AuthContext.Provider
-      value={{
-        signIn: (token: string) => {
-          setSession(token);
-        },
-        signOut: () => {
-          setSession(null);
-        },
-        session,
-        isLoading,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
 }

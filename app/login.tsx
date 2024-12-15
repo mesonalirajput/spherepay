@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -16,8 +16,6 @@ export default function Login() {
       signIn(token);
     }
   };
-
-  console.log(theme.colors.background);
 
   return (
     <Box direction="column" justify="center" style={[styles.container]}>
@@ -39,6 +37,7 @@ export default function Login() {
     </Box>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,

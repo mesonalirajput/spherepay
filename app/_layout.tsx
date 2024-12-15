@@ -1,9 +1,11 @@
 import { Slot, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ThemeProvider } from "@/theme/ThemeProvider";
+import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SessionProvider, useSession } from "@/providers/SessionProvider";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { StyleSheet } from "react-native";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,14 +20,11 @@ function RootLayoutNav() {
   const segments = useSegments();
   const router = useRouter();
   const { session, isLoading } = useSession();
-
-  console.log(session, isLoading);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (!isLoading) {
       const inAuthGroup = segments[0] === "(auth)";
-
-      console.log(session, segments);
 
       if (!session) {
         router.replace("/login");
@@ -35,7 +34,11 @@ function RootLayoutNav() {
     }
   }, [session, segments, isLoading]);
 
-  return <Slot />;
+  return (
+    <SafeAreaProvider>
+      <Slot />
+    </SafeAreaProvider>
+  );
 }
 
 export default function RootLayout() {
@@ -43,7 +46,7 @@ export default function RootLayout() {
     <SessionProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <GestureHandlerRootView style={{ flex: 1 }}>
+          <GestureHandlerRootView style={styles.container}>
             <RootLayoutNav />
           </GestureHandlerRootView>
         </ThemeProvider>
@@ -51,3 +54,9 @@ export default function RootLayout() {
     </SessionProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});

@@ -15,6 +15,7 @@ export default function Index() {
       padding="md"
       flex={1}
       style={styles.container}
+      filled
     >
       <Text variant="xl" weight="bold" style={styles.title}>
         SpherePay

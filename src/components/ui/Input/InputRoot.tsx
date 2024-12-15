@@ -1,6 +1,7 @@
 import { StyleSheet, View, ViewStyle } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { InputProvider, useInputContext } from "./InputContext";
+import { Box } from "@/components/ui/Box";
 
 interface InputRootProps {
   children: React.ReactNode;
@@ -22,7 +23,6 @@ const InputContainer = ({
   const styles = StyleSheet.create({
     container: {
       flexDirection: "row",
-      alignItems: "center",
       backgroundColor: "transparent",
       borderWidth: 2,
       borderColor: theme.colors.neutral[300],
@@ -43,7 +43,8 @@ const InputContainer = ({
   });
 
   return (
-    <View
+    <Box
+      direction="row"
       style={[
         styles.container,
         error && styles.error,
@@ -53,7 +54,7 @@ const InputContainer = ({
       ]}
     >
       {children}
-    </View>
+    </Box>
   );
 };
 

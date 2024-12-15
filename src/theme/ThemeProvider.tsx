@@ -20,7 +20,7 @@ export interface ThemeProviderProps {
 
 export const ThemeProvider = ({
   children,
-  defaultMode = "light",
+  defaultMode = "dark",
 }: ThemeProviderProps) => {
   const [mode, setMode] = useState<ThemeMode>(defaultMode);
 

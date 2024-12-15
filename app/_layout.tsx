@@ -19,11 +19,15 @@ function RootLayoutNav() {
   const router = useRouter();
   const { session, isLoading } = useSession();
 
+  console.log(session, isLoading);
+
   useEffect(() => {
     if (!isLoading) {
       const inAuthGroup = segments[0] === "(auth)";
 
-      if (!session && inAuthGroup) {
+      console.log(session, segments);
+
+      if (!session) {
         router.replace("/login");
       } else if (session && !inAuthGroup) {
         router.replace("/home");

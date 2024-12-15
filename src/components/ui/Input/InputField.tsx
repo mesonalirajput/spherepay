@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useInputContext } from "./InputContext";
+import { Box } from "@/components/ui/Box";
 
 interface InputFieldProps extends TextInputProps {
   containerStyle?: ViewStyle;
@@ -62,7 +63,7 @@ export const InputField = ({
   };
 
   return (
-    <View style={[styles.container, containerStyle]}>
+    <Box style={[styles.container, containerStyle]} transparent>
       <TextInput
         style={[styles.input, style]}
         placeholderTextColor={getPlaceholderColor()}
@@ -71,6 +72,6 @@ export const InputField = ({
         onBlur={handleBlur}
         {...props}
       />
-    </View>
+    </Box>
   );
 };

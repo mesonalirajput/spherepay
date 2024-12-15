@@ -1,11 +1,12 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { BaseInput, BaseInputProps } from "./BaseInput";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "@/theme/colors";
+import { Box } from "@/components/ui/Box";
 
 export const SearchInput = (props: BaseInputProps) => {
   return (
-    <View style={styles.container}>
+    <Box direction="row" align="center" style={styles.container}>
       <Ionicons
         name="search"
         size={20}
@@ -13,7 +14,7 @@ export const SearchInput = (props: BaseInputProps) => {
         style={styles.icon}
       />
       <BaseInput style={styles.input} placeholder="Search..." {...props} />
-    </View>
+    </Box>
   );
 };
 

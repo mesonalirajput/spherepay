@@ -1,9 +1,11 @@
-import { ScrollView, StyleSheet, Text, View, Switch } from "react-native";
+import { ScrollView, StyleSheet, Switch } from "react-native";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { Box } from "@/components/ui/Box";
+import { Text } from "@/components/ui/Text";
 
 export default function ComponentsPreview() {
   const { theme, mode, toggleTheme } = useTheme();
@@ -14,10 +16,6 @@ export default function ComponentsPreview() {
       backgroundColor: theme.colors.background,
     },
     header: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: theme.spacing.md,
       borderBottomWidth: 1,
       borderBottomColor: theme.colors.neutral[200],
     },
@@ -46,17 +44,26 @@ export default function ComponentsPreview() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.sectionTitle}>Components</Text>
+      <Box direction="row" justify="between" padding="md" style={styles.header}>
+        <Text variant="xl" weight="bold" style={styles.sectionTitle}>
+          Components
+        </Text>
         <Switch value={mode === "dark"} onValueChange={toggleTheme} />
-      </View>
+      </Box>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.section}>
+        <Box direction="column" style={styles.section}>
           <Text style={styles.sectionTitle}>Buttons</Text>
 
-          <View style={styles.componentWrapper}>
-            <Text style={styles.componentTitle}>Button Variants</Text>
-            <View style={{ gap: theme.spacing.sm }}>
+          <Box direction="column" style={styles.componentWrapper}>
+            <Text
+              variant="md"
+              weight="semibold"
+              color={theme.colors.neutral[700]}
+              style={styles.componentTitle}
+            >
+              Button Variants
+            </Text>
+            <Box direction="column" gap="sm">
               <Button
                 variant="filled"
                 feedback="scale"
@@ -86,12 +93,12 @@ export default function ComponentsPreview() {
                 />
                 <Button.Text>Ghost Button</Button.Text>
               </Button>
-            </View>
-          </View>
+            </Box>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Button Colors</Text>
-            <View style={{ gap: theme.spacing.sm }}>
+            <Box direction="column" gap="sm">
               <Button color="success" onPress={() => console.log("success")}>
                 <Button.Text>Success Button</Button.Text>
               </Button>
@@ -103,12 +110,12 @@ export default function ComponentsPreview() {
               <Button color="warning" onPress={() => console.log("warning")}>
                 <Button.Text>Warning Button</Button.Text>
               </Button>
-            </View>
-          </View>
+            </Box>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Button Sizes</Text>
-            <View style={{ gap: theme.spacing.sm }}>
+            <Box direction="column" gap="sm">
               <Button size="sm" onPress={() => console.log("small")}>
                 <Button.Text>Small Button</Button.Text>
               </Button>
@@ -120,10 +127,10 @@ export default function ComponentsPreview() {
               <Button size="lg" onPress={() => console.log("large")}>
                 <Button.Text>Large Button</Button.Text>
               </Button>
-            </View>
-          </View>
+            </Box>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Disabled State</Text>
             <Button disabled onPress={() => console.log("disabled")}>
               <Ionicons
@@ -133,13 +140,13 @@ export default function ComponentsPreview() {
               />
               <Button.Text>Disabled Button</Button.Text>
             </Button>
-          </View>
-        </View>
+          </Box>
+        </Box>
 
-        <View style={styles.section}>
+        <Box direction="column" style={styles.section}>
           <Text style={styles.sectionTitle}>Inputs</Text>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Input with Icons</Text>
             <Input label="Password">
               <Input.Icon name="lock-closed" />
@@ -149,13 +156,13 @@ export default function ComponentsPreview() {
                 onPress={() => console.log("toggle password")}
               />
             </Input>
-          </View>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Input with Button</Text>
             <Input>
               <Input.Field placeholder="Enter verification code" />
-              <View
+              <Box
                 style={{
                   borderLeftWidth: 1,
                   borderLeftColor: theme.colors.neutral[200],
@@ -169,11 +176,11 @@ export default function ComponentsPreview() {
                 >
                   <Button.Text>Send Code</Button.Text>
                 </Button>
-              </View>
+              </Box>
             </Input>
-          </View>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Input with Error</Text>
             <Input label="Email" errorMessage="Please enter a valid email">
               <Input.Icon name="mail" />
@@ -182,16 +189,16 @@ export default function ComponentsPreview() {
                 keyboardType="email-address"
               />
             </Input>
-          </View>
+          </Box>
 
-          <View style={styles.componentWrapper}>
+          <Box direction="column" style={styles.componentWrapper}>
             <Text style={styles.componentTitle}>Disabled Input</Text>
             <Input label="Username" disabled>
               <Input.Icon name="person" />
               <Input.Field placeholder="Enter username" value="johndoe" />
             </Input>
-          </View>
-        </View>
+          </Box>
+        </Box>
       </ScrollView>
     </SafeAreaView>
   );

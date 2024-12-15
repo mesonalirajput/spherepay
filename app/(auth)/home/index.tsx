@@ -1,24 +1,36 @@
 import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
+import { Text } from "@/components/ui/Text";
 import { colors } from "@/theme/colors";
+import { Box } from "@/components/ui/Box";
+import { useTheme } from "@/theme/ThemeProvider";
 
 export default function Index() {
+  const { theme } = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>SpherePay</Text>
+    <Box
+      justify="center"
+      align="center"
+      padding="md"
+      flex={1}
+      style={styles.container}
+    >
+      <Text variant="xl" weight="bold" style={styles.title}>
+        SpherePay
+      </Text>
       <Link href="/components" style={styles.link}>
-        <Text style={styles.linkText}>View Components</Text>
+        <Text variant="md" weight="semibold" color={theme.colors.neutral[50]}>
+          View Components
+        </Text>
       </Link>
-    </View>
+    </Box>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 16,
+    // flex: 1,
   },
   title: {
     fontSize: 24,

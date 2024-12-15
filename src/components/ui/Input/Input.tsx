@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View, ViewStyle, TextStyle } from "react-native";
+import { StyleSheet, Text, TextStyle, ViewStyle } from "react-native";
 import { InputRoot } from "./InputRoot";
+import { useTheme } from "@/theme/ThemeProvider";
+import { Box } from "../Box";
 import { InputField } from "./InputField";
 import { InputIcon } from "./InputIcon";
-import { useTheme } from "@/theme/ThemeProvider";
 
 interface InputProps {
   label?: string;
@@ -33,6 +34,7 @@ const Input = ({
 
   const styles = StyleSheet.create({
     wrapper: {
+      flexDirection: "column",
       gap: theme.spacing.xs,
     },
     label: {
@@ -49,7 +51,7 @@ const Input = ({
   });
 
   return (
-    <View style={[styles.wrapper, style]}>
+    <Box style={[styles.wrapper, style]}>
       {label && <Text style={[styles.label, labelStyle]}>{label}</Text>}
       <InputRoot error={!!errorMessage} disabled={disabled}>
         {children}
@@ -57,7 +59,7 @@ const Input = ({
       {errorMessage && (
         <Text style={[styles.errorText, errorStyle]}>{errorMessage}</Text>
       )}
-    </View>
+    </Box>
   );
 };
 

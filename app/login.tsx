@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useSession } from "@/providers/SessionProvider";
+import { Box } from "@/components/ui/Box";
 
 export default function Login() {
   const { theme } = useTheme();
@@ -16,10 +17,10 @@ export default function Login() {
     }
   };
 
+  console.log(theme.colors.background);
+
   return (
-    <View
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-    >
+    <Box direction="column" justify="center" style={[styles.container]}>
       <Input label="API Token">
         <Input.Field
           placeholder="Enter your API token"
@@ -35,10 +36,9 @@ export default function Login() {
       >
         <Button.Text>Submit</Button.Text>
       </Button>
-    </View>
+    </Box>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
